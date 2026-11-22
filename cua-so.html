@@ -157,7 +157,7 @@ function world(pa) {
   const ZW = [1.05, 1.6, 2.15].map(z => H1 + z), ZK = [1.65, 1.95, 2.25].map(z => H1 + z), ZH = [1.9, 2.1, 2.3].map(z => H1 + z);
   const qY = (Ys, Zs, X) => Ys.flatMap(Y => Zs.map(z => P(X, Y, z))), qX = (Xs, Zs, Y) => Xs.flatMap(X => Zs.map(z => P(X, Y, z)));
   w.DIEM = {   // 9 điểm trên mỗi mặt kính
-    pn2: KH ? qY([1.4, 2.1, 2.8], ZK, 6) : qY([1.35, 1.8, 2.25], ZW, 6),
+    pn2: KH ? qY([2.3, 3.0, 3.7], ZK, 6) : qY([1.35, 1.8, 2.25], ZW, 6),
     pn3: KH ? qX([10.3, 12.3, 14.35], ZH, 1) : qY([2.85, 3.3, 3.75], ZW, 8.8),
     pn3s: qY([1.25, 1.5, 1.8], ZW, 14.8),               // cửa sổ PN3 ra khu phơi, giống nhau ở 2 phương án
   };
@@ -184,7 +184,7 @@ function world(pa) {
   const mk = (X1, X2, Y1, Y2, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(Y2 - Y1, .12, X2 - X1), new THREE.MeshBasicMaterial({ color: c }));
     m.position.set(WX((Y1 + Y2) / 2), H1 + 3.7, (X1 + X2) / 2); w.MK.add(m); };
   const Yc = 0xf2b01e, Tc = 0x16a394, Bc = 0x3b7dd8;
-  if (KH) { mk(5.8, 6.2, 1.2, 3.0, Yc); mk(10.05, 14.6, .8, 1.2, Tc); } else { mk(5.8, 6.2, 1.2, 2.4, Yc); mk(8.6, 9.0, 2.7, 3.9, Yc); }
+  if (KH) { mk(5.8, 6.2, 2.1, 3.9, Yc); mk(10.05, 14.6, .8, 1.2, Tc); } else { mk(5.8, 6.2, 1.2, 2.4, Yc); mk(8.6, 9.0, 2.7, 3.9, Yc); }
   mk(14.6, 15.0, 1.1, 1.95, Bc);
   for (const [t, X, Y] of [['Ô THANG', 7.4, 2.7], ['HÀNH LANG', 11.8, .5]]) { const s = chu(t, '#26323b', 2); s.position.copy(P(X, Y, H1 + 3.9)); w.MK.add(s); }
   return w;

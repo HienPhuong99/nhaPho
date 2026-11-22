@@ -8,7 +8,7 @@ const LONG_PA = [
 ];
 // opt.cuaSo: '' (Final 1) cửa sổ PN2, PN3 kính trong bệ 0,9 m nhìn vào ô thang;
 //   'hanhlang': bỏ cả 2 cửa sổ ô thang, thay bằng dải kính mờ cao 1,8–2,4 m trên vách hành lang lầu (như PN1), xem nang.html?cuaso=hanhlang;
-//   'kethop': PN2 giữ cửa sổ ô thang nhưng rộng 1,8 m, kính mờ bệ 1,5 m; PN3 tường đặc phía ô thang + dải kính hành lang (cua-so.html)
+//   'kethop': PN2 giữ cửa sổ ô thang nhưng rộng 1,8 m (Y 2,1–3,9, tránh máy lạnh ML2 ở Y 1,15–1,95 đáy 2,3 m), kính mờ bệ 1,5 m; PN3 tường đặc phía ô thang + dải kính hành lang (cua-so.html)
 function nha3D(opt = {}) {
   // Số liệu lấy từ bản vẽ KT-03 (mat-bang.html). Toạ độ bản vẽ: X dọc nhà (0 = mặt tiền), Y bề ngang.
   // Thế giới 3D: x = 4,2 − Y (đứng ở cửa nhìn vào: hành lang bên trái, thang bên phải), y = cao độ (nền trệt = 0), z = X.
@@ -164,7 +164,7 @@ function nha3D(opt = {}) {
   wall(U, H1, HU, XF, 0, 18, 0, [], true); wall(U, H1, HU, XF, 4.2, 18, 4.2, [], true);
   wall(U, H1, HU, XF, 0, XF, 4.2, [[0.15, 0.95, 'd'], [2.3, 3.7, 'w']]); wall(U, H1, HU, 18, 0, 18, 4.2, [[2.8, 3.7, 'w']]);
   wall(U, H1, HU, 2, 0, 2, 4.2, [[0.1, 0.9, 'd']]);
-  wall(U, H1, HU, 6, 1, 6, 4.2, { '': [[1.2, 2.4, 'w']], hanhlang: [], kethop: [[1.2, 3.0, 'k']] }[PA]); wall(U, H1, HU, 8.8, 1, 8.8, 4.2, PA ? [] : [[2.7, 3.9, 'w']]);   // cửa sổ vào lõi thang so le
+  wall(U, H1, HU, 6, 1, 6, 4.2, { '': [[1.2, 2.4, 'w']], hanhlang: [], kethop: [[2.1, 3.9, 'k']] }[PA]); wall(U, H1, HU, 8.8, 1, 8.8, 4.2, PA ? [] : [[2.7, 3.9, 'w']]);   // cửa sổ vào lõi thang so le
   wall(U, H1, HU, 14.8, 0, 14.8, 4.2, [[0.1, 0.9, 'd'], [1.1, 1.95, 'w']]);
   wall(U, H1, HU, 14.8, 2.1, 18, 2.1, [[15.0, 15.75, 'd'], [16.05, 16.75, 'd']]); wall(U, H1, HU, 15.9, 2.1, 15.9, 4.2);
   wall(U, H1, HU, 2, 1, 6, 1, [[2.15, 3.05, 'd'], ...PA === 'hanhlang' ? [[3.25, 5.8, 'h']] : []]); wall(U, H1, HU, 8.8, 1, 14.8, 1, [[8.95, 9.85, 'd'], ...PA ? [[10.05, 14.6, 'h']] : []]);

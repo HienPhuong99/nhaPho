@@ -14,6 +14,7 @@ Nhà phố 4,2 × 18 m, 2 tầng, mái tôn. Bản vẽ **Final 1** (01/11/2026)
 | Mô phỏng nắng theo ngày giờ (mặt tiền 224° Tây Nam), giếng trời ô thang; video `video/Phim_Nang.mp4` | https://hienphuong99.github.io/nhaPho/nang.html |
 | So 2 phương án cửa sổ PN2, PN3 trên lầu (hiện tại / đề xuất kết hợp, chưa chốt); video `video/Phim_Cua_So.mp4` | https://hienphuong99.github.io/nhaPho/cua-so.html |
 | Bản vẽ kết hợp 2 phương án chỉnh cửa sổ PN2, PN3 (đề xuất, chưa chốt); PDF `vechoichoi/Ban_Ve_Cua_So_Ket_Hop_22-11-2026.pdf` | https://hienphuong99.github.io/nhaPho/ban-ve-cua-so-ket-hop.html |
+| Phim giải thích phương án kết hợp cửa sổ cho người không chuyên (người, cửa lật, gió, nắng); video `video/Phim_Cua_So_Ket_Hop.mp4` | https://hienphuong99.github.io/nhaPho/phim-cua-so-ket-hop.html |
 | Phiếu khảo sát lần 3: cấp thoát nước (chờ trả lời; lần 2 đã điền nằm trong `vechoichoi`) | https://hienphuong99.github.io/nhaPho/khaosat.html |
 
 Bộ bản vẽ PDF `Ban_Ve_Final_1_Bo_Sung_02-11-2026.pdf` (bản mới nhất; `Ban_Ve_Final_1.pdf` là bản đã gửi chủ đầu tư), video, kết quả khảo sát và 2 phiếu đã điền: thư mục [`vechoichoi`](vechoichoi).
