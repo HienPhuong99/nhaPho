@@ -75,7 +75,7 @@ label{font-size:13px;color:var(--ink2);display:inline-flex;gap:6px;align-items:c
 <div id="stage" aria-label="Mô hình 3D nhà phố với nắng và bóng đổ theo ngày giờ"></div>
 <div class="top">
   <div id="clock"><b id="c-day"></b><span id="c-time"></span><small id="c-sub"></small></div>
-  <details id="info" open><summary>Nắng vào nhà</summary><div id="info-body"></div></details>
+  <details id="info" open><summary>Nắng vào nhà <small id="pa"></small></summary><div id="info-body"></div></details>
 </div>
 <div id="cap"></div>
 <div id="sum"></div>
@@ -90,6 +90,7 @@ label{font-size:13px;color:var(--ink2);display:inline-flex;gap:6px;align-items:c
     <button data-view="ngoai">Ngoài nhà</button>
     <button data-view="cat">Mặt cắt giếng trời</button>
     <label>Mặt tiền quay về <input type="number" id="huong" min="0" max="359" step="1" style="width:4.5em">°</label>
+    <a class="lnk" id="doi-pa" href="?cuaso=hanhlang">Cửa sổ PN2, PN3 phía hành lang</a>
     <a class="lnk" href="video/Phim_Nang.mp4">Xem video</a>
   </div>
 </div>
@@ -118,14 +119,16 @@ let F = +(Q.get('huong') || 224);   // hướng mặt tiền (đứng ở cửa 
 let ngay = Q.get('ngay') || DAYS[2].d, gio = +(Q.get('gio') || 9), view = 'ngoai';
 
 // ---------- cảnh ----------
-const { scene, base, RF, LG, LU, sun, WX, H1 } = nha3D();
+const HL = Q.get('cuaso') === 'hanhlang';   // phương án cửa sổ PN2, PN3 phía hành lang (xem mo-hinh-3d.js)
+const { scene, base, RF, LG, LU, sun, WX, H1 } = nha3D({ cuaSo: HL ? 'hanhlang' : '' });
 LG.visible = LU.visible = false;
 const visibleChain = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 // mọi khối đặc đều đổ bóng (kể cả trần, tường hồi, bồn nước); kính, tấm lấy sáng thì cho nắng đi qua
 const occ = [];
 scene.traverse(o => {
-  if (!o.isMesh || o.material.transparent) return;
-  o.castShadow = o.receiveShadow = true;
+  if (!o.isMesh) return;
+  o.castShadow = !o.material.transparent; o.receiveShadow = true;
+  if (o.material.transparent) return;
   if (visibleChain(o) && !base.children.includes(o)) occ.push(o);
 });
 scene.updateMatrixWorld(true);
@@ -194,9 +197,11 @@ function light() {
 const P = (X, Y, z) => new V3(WX(Y), z, X);
 const grid = (Ys, Zs, X) => Ys.flatMap(Y => Zs.map(z => P(X, Y, z)));
 const ZW = [H1 + 1.05, H1 + 1.6, H1 + 2.15];                 // giữa ô kính cửa sổ lầu (bệ 0,9 m, đỉnh 2,3 m)
+const ZH = [H1 + 1.9, H1 + 2.1, H1 + 2.3];                  // dải kính mờ cao 1,8–2,4 m phía hành lang
+const doc = (Xs, Zs, Y) => Xs.flatMap(X => Zs.map(z => P(X, Y, z)));
 const DIEM = {
-  pn2: grid([1.35, 1.8, 2.25], ZW, 6),                        // cửa sổ PN2 trên tường trục 6 (Y 1,2–2,4)
-  pn3: grid([2.85, 3.3, 3.75], ZW, 8.8),                      // cửa sổ PN3 trên tường trục 8,8 (Y 2,7–3,9)
+  pn2: HL ? doc([3.5, 4.5, 5.55], ZH, 1) : grid([1.35, 1.8, 2.25], ZW, 6),     // trục 6 (Y 1,2–2,4) hoặc vách hành lang X 3,25–5,8
+  pn3: HL ? doc([10.3, 12.3, 14.35], ZH, 1) : grid([2.85, 3.3, 3.75], ZW, 8.8), // trục 8,8 (Y 2,7–3,9) hoặc vách hành lang X 10,05–14,6
   thang: [],                                                  // mặt bậc thang, chiếu nghỉ, hành lang lầu dưới giếng trời
 };
 const ray = new THREE.Raycaster();
@@ -253,6 +258,7 @@ const tenNgay = nd => (DAYS.find(d => d.d === nd) || {}).ten || nd.split('-').re
 function hien(st) {
   const s = st.s, b = bang(ngay);
   $('c-day').textContent = tenNgay(ngay);
+  $('pa').textContent = HL ? '· cửa sổ phía hành lang' : '· cửa sổ phía giếng trời';
   $('c-time').textContent = fmt(gio);
   $('c-sub').textContent = s.alt > 0 ? `Mặt trời ${Math.round(s.az)}° (${huong8(s.az)}), cao ${Math.round(s.alt)}°` : 'Mặt trời dưới chân trời';
   $('info-body').innerHTML = `<table><tr><th>Chỗ</th><th>Lúc này</th><th>Có nắng trong ngày</th></tr>${CHO.map(({ k, ten }) =>
@@ -302,6 +308,7 @@ if (!RENDER) {
   $('ngay').addEventListener('change', e => { if (e.target.value) { ngay = e.target.value; dirty = true; } });
   $('gio').addEventListener('input', e => { gio = +e.target.value; dirty = true; });
   if (innerWidth < 640) $('info').open = false;
+  if (HL) { $('doi-pa').href = '?'; $('doi-pa').textContent = 'Cửa sổ PN2, PN3 phía giếng trời'; }
   $('huong').value = F;
   $('huong').addEventListener('change', e => { F = ((+e.target.value % 360) + 360) % 360; placeCompass(); dirty = true; });
   $('play').addEventListener('click', e => { playing = !playing; e.currentTarget.setAttribute('aria-pressed', String(playing)); e.currentTarget.textContent = playing ? '❚❚ Dừng' : '▶ Chạy'; });

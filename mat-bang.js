@@ -171,15 +171,18 @@ const UPPER = {
     { n: 'Kho', x: [14.8, 15.9], y: [2.1, 4.2], l: [15.35, 2.95] },
     { n: 'Nhà tắm', x: [15.9, 18], y: [2.1, 4.2], c: 'wet', l: [17.45, 3.15] },
   ],
+  // cuaSo: 'kethop' = đề xuất kết hợp (chưa chốt): PN2 cửa sổ 1,8 m kính mờ bệ 1,5 m; PN3 xây kín trục 8,8, thêm ô kính mờ cao trên vách hành lang
   draw() {
+    const KH = this.cuaSo === 'kethop';
     wall(XF, 0, 18, 0); wall(XF, 4.2, 18, 4.2);
     wall(XF, 0, XF, 4.2, [[0.15, 0.95], [2.3, 3.7]]); wall(18, 0, 18, 4.2, [[2.8, 3.7]]);
     wall(2, 0, 2, 4.2, [[0.1, 0.9]]);
-    wall(6, 1, 6, 4.2, [[1.2, 2.4]]); wall(8.8, 1, 8.8, 4.2, [[2.7, 3.9]]);   // 2 cửa sổ trông vào lõi thang so le, không nhìn thẳng nhau
+    wall(6, 1, 6, 4.2, [[1.2, KH ? 3.0 : 2.4]]); wall(8.8, 1, 8.8, 4.2, KH ? [] : [[2.7, 3.9]]);   // 2 cửa sổ trông vào lõi thang so le, không nhìn thẳng nhau
     wall(14.8, 0, 14.8, 4.2, [[0.1, 0.9], [1.1, 1.95]]); wall(14.8, 2.1, 18, 2.1, [[15.0, 15.75], [16.05, 16.75]]); wall(15.9, 2.1, 15.9, 4.2);
     wall(2, 1, 6, 1, [[2.15, 3.05]]); wall(8.8, 1, 14.8, 1, [[8.95, 9.85]]);
     win(XF, 2.3, XF, 3.7); line(XF - h, 3.0, XF + h, 3.0, 'win');                  // cửa sổ 2 cánh mặt tiền, mở hất ra ngoài
-    win(6, 1.2, 6, 2.4); win(8.8, 2.7, 8.8, 3.9); win(14.8, 1.1, 14.8, 1.95); win(18, 2.8, 18, 3.7);
+    win(6, 1.2, 6, KH ? 3.0 : 2.4); if (!KH) win(8.8, 2.7, 8.8, 3.9); win(14.8, 1.1, 14.8, 1.95); win(18, 2.8, 18, 3.7);
+    if (KH) line(10.05, 1.13, 14.6, 1.13, 'hiwin');   // ô kính mờ cao 1,8–2,4 m trên vách hành lang PN3
     door(XF, 0.15, XF, 0.95, 1, 0);                                                // cửa 1 cánh ra ban công, mở vào
     door(2, 0.1, 2, 0.9, -1, 0);                                                   // phòng thờ - hành lang
     door(2.15, 1, 3.05, 1, 0, 1); door(8.95, 1, 9.85, 1, 0, 1);

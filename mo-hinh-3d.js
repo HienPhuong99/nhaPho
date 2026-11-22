@@ -6,13 +6,16 @@ const LONG_PA = [
   { id: "1", ten: "Mái dốc: tôn PU sát nhà, tấm lấy sáng phía ngoài", ngan: "mái dốc tôn + lấy sáng", kieu: "doc", zTruoc: 2.7, tonTu: -2.35 },
   { id: "2", ten: "Mái lưới phẳng, góc tôn PU sát nhà, chông chống trèo", ngan: "mái lưới + góc tôn", kieu: "phang", zTruoc: 2.7, tonTu: -2.35 },
 ];
-function nha3D() {
+// opt.cuaSo: '' (Final 1) cửa sổ PN2, PN3 kính trong bệ 0,9 m nhìn vào ô thang;
+//   'hanhlang': bỏ cả 2 cửa sổ ô thang, thay bằng dải kính mờ cao 1,8–2,4 m trên vách hành lang lầu (như PN1), xem nang.html?cuaso=hanhlang;
+//   'kethop': PN2 giữ cửa sổ ô thang nhưng rộng 1,8 m, kính mờ bệ 1,5 m; PN3 tường đặc phía ô thang + dải kính hành lang (cua-so.html)
+function nha3D(opt = {}) {
   // Số liệu lấy từ bản vẽ KT-03 (mat-bang.html). Toạ độ bản vẽ: X dọc nhà (0 = mặt tiền), Y bề ngang.
   // Thế giới 3D: x = 4,2 − Y (đứng ở cửa nhìn vào: hành lang bên trái, thang bên phải), y = cao độ (nền trệt = 0), z = X.
   const WX = Y => 4.2 - Y;
   const T = 0.1, h = T / 2, SLAB = 0.12, H1 = 3.78, H2 = 3.6, ROAD = -0.32;
   const N1 = 11, N2 = 11, R = H1 / (N1 + N2), TR = 0.21, LAND = 0.9;
-  const TOP = { d: 2.2, D: 2.6, w: 2.3 }, SILL = 0.9;   // giả định: cửa đi 2,2 m, cửa chính 2,6 m, cửa sổ 0,9–2,3 m
+  const TOP = { d: 2.2, D: 2.6, w: 2.3, h: 2.4, k: 2.4 }, SILL = 0.9, BE = { w: SILL, h: 1.8, k: 1.5 }, PA = opt.cuaSo || '';   // giả định: cửa đi 2,2 m, cửa chính 2,6 m, cửa sổ 0,9–2,3 m
 
   const scene = new THREE.Scene();
   const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o });
@@ -52,7 +55,7 @@ function nha3D() {
       if (a > s) seg(s, a, 0, H);
       if (t) {
         seg(a, b, TOP[t], H);
-        if (t === 'w') { seg(a, b, 0, SILL); seg(a, b, SILL, TOP.w, mat.glass); }
+        if (BE[t]) { seg(a, b, 0, BE[t]); seg(a, b, BE[t], TOP[t], t === 'w' ? mat.glass : mat.frost); }   // w cửa sổ kính trong; h, k kính mờ bệ cao
       }
       s = b;
     }
@@ -161,10 +164,10 @@ function nha3D() {
   wall(U, H1, HU, XF, 0, 18, 0, [], true); wall(U, H1, HU, XF, 4.2, 18, 4.2, [], true);
   wall(U, H1, HU, XF, 0, XF, 4.2, [[0.15, 0.95, 'd'], [2.3, 3.7, 'w']]); wall(U, H1, HU, 18, 0, 18, 4.2, [[2.8, 3.7, 'w']]);
   wall(U, H1, HU, 2, 0, 2, 4.2, [[0.1, 0.9, 'd']]);
-  wall(U, H1, HU, 6, 1, 6, 4.2, [[1.2, 2.4, 'w']]); wall(U, H1, HU, 8.8, 1, 8.8, 4.2, [[2.7, 3.9, 'w']]);   // cửa sổ vào lõi thang so le
+  wall(U, H1, HU, 6, 1, 6, 4.2, { '': [[1.2, 2.4, 'w']], hanhlang: [], kethop: [[1.2, 3.0, 'k']] }[PA]); wall(U, H1, HU, 8.8, 1, 8.8, 4.2, PA ? [] : [[2.7, 3.9, 'w']]);   // cửa sổ vào lõi thang so le
   wall(U, H1, HU, 14.8, 0, 14.8, 4.2, [[0.1, 0.9, 'd'], [1.1, 1.95, 'w']]);
   wall(U, H1, HU, 14.8, 2.1, 18, 2.1, [[15.0, 15.75, 'd'], [16.05, 16.75, 'd']]); wall(U, H1, HU, 15.9, 2.1, 15.9, 4.2);
-  wall(U, H1, HU, 2, 1, 6, 1, [[2.15, 3.05, 'd']]); wall(U, H1, HU, 8.8, 1, 14.8, 1, [[8.95, 9.85, 'd']]);
+  wall(U, H1, HU, 2, 1, 6, 1, [[2.15, 3.05, 'd'], ...PA === 'hanhlang' ? [[3.25, 5.8, 'h']] : []]); wall(U, H1, HU, 8.8, 1, 14.8, 1, [[8.95, 9.85, 'd'], ...PA ? [[10.05, 14.6, 'h']] : []]);
   leaf(U, H1, XF, 0.15, XF, 0.95, 1, 0);                             // cửa ra ban công 1 cánh, mở vào
   leaf(U, H1, 2, 0.1, 2, 0.9, -1, 0); leaf(U, H1, 2.15, 1, 3.05, 1, 0, 1); leaf(U, H1, 8.95, 1, 9.85, 1, 0, 1);
   leaf(U, H1, 14.8, 0.1, 14.8, 0.9, 1, 0); leaf(U, H1, 15.0, 2.1, 15.75, 2.1, 0, 1); leaf(U, H1, 16.05, 2.1, 16.75, 2.1, 0, 1);
@@ -356,5 +359,5 @@ function nha3D() {
   Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 });
   scene.add(sun, sun.target);
 
-  return { scene, base, G, U, RF, CEIL, LG, LU, SAN, NOW, LONG, sun, boxes, WX, H1, ROAD };
+  return { scene, base, G, U, RF, CEIL, LG, LU, SAN, NOW, LONG, sun, boxes, WX, H1, H2, ROAD };
 }

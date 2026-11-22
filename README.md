@@ -12,6 +12,7 @@ Nhà phố 4,2 × 18 m, 2 tầng, mái tôn. Bản vẽ **Final 1** (01/11/2026)
 | Mô hình 3D | https://hienphuong99.github.io/nhaPho/3d.html |
 | Đi bộ trong nhà 3D | https://hienphuong99.github.io/nhaPho/di-bo.html |
 | Mô phỏng nắng theo ngày giờ (mặt tiền 224° Tây Nam), giếng trời ô thang; video `video/Phim_Nang.mp4` | https://hienphuong99.github.io/nhaPho/nang.html |
+| So 2 phương án cửa sổ PN2, PN3 trên lầu (hiện tại / đề xuất kết hợp, chưa chốt); video `video/Phim_Cua_So.mp4` | https://hienphuong99.github.io/nhaPho/cua-so.html |
 | Phiếu khảo sát lần 3: cấp thoát nước (chờ trả lời; lần 2 đã điền nằm trong `vechoichoi`) | https://hienphuong99.github.io/nhaPho/khaosat.html |
 
 Bộ bản vẽ PDF `Ban_Ve_Final_1_Bo_Sung_02-11-2026.pdf` (bản mới nhất; `Ban_Ve_Final_1.pdf` là bản đã gửi chủ đầu tư), video, kết quả khảo sát và 2 phiếu đã điền: thư mục [`vechoichoi`](vechoichoi).

@@ -1,0 +1,368 @@
+<!doctype html><html lang=vi><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Cửa sổ PN2, PN3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
+<style>
+/* So 2 phương án cửa sổ PN2, PN3 trên lầu, vẽ cạnh nhau (trái: hiện tại, phải: đề xuất kết hợp; màn hình dọc thì trên/dưới).
+   ?render: chế độ dựng phim (PAGE=cua-so.html node phim-tham-quan-render.mjs video/Phim_Cua_So.mp4). */
+:root{
+  --bg:#dfe7ec; --panel:rgba(255,255,255,.93); --ink:#17212b; --ink2:#5b6873; --line:#d2d9d5;
+  --accent:#285b8c; --accent-ink:#fff; --sun:#c97c06; --shade:#7d8a95;
+  --y:#f2b01e; --t:#16a394; --b:#3b7dd8;
+  --f-label:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141b21; --panel:rgba(23,32,40,.93); --ink:#e6ecf1; --ink2:#98a6b2; --line:#2a3540;
+  --accent:#82b4e3; --accent-ink:#0f1418; --sun:#f2b04a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141b21; --panel:rgba(23,32,40,.93); --ink:#e6ecf1; --ink2:#98a6b2; --line:#2a3540;
+  --accent:#82b4e3; --accent-ink:#0f1418; --sun:#f2b04a; color-scheme:dark}
+
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#split{position:fixed;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);background:#fff;pointer-events:none}
+.side{position:fixed;top:12px;background:var(--panel);border-radius:6px;padding:6px 10px;font-size:12px;max-width:min(40vw,440px)}
+#s0{left:12px}#s1{left:calc(50% + 12px)}
+.side b{display:block;font-family:var(--f-label);font-size:19px;letter-spacing:.3px}
+.side .mo{display:block;color:var(--ink2);margin:1px 0 4px}
+.st{font-variant-numeric:tabular-nums}
+.on{color:var(--sun);font-weight:600}.off{color:var(--shade)}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:4px;background:currentColor}
+#clock{position:fixed;top:12px;right:12px;background:var(--panel);border-radius:6px;padding:6px 12px;font-family:var(--f-label);line-height:1.05;text-align:right}
+#clock b{display:block;font-size:18px}#clock span{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+#clock small{display:block;font-family:var(--f-body);font-size:11px;color:var(--ink2)}
+.sw{display:inline-block;width:1.6em;height:.55em;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px}
+.sw.y{background:var(--y)}.sw.t{background:var(--t)}.sw.b{background:var(--b)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;align-items:center;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:var(--panel);padding:6px;border-radius:6px;border:1px solid var(--line);max-width:100%}
+button,.lnk{font-family:var(--f-label);font-size:16px;font-weight:600;letter-spacing:.3px;color:var(--ink);background:transparent;border:1px solid var(--line);
+  border-radius:4px;padding:6px 10px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:min(420px,60vw)}
+.lg{font-size:12px;color:var(--ink2)}
+#cap,#sum{display:none}
+#err{position:fixed;inset:auto 16px 50% 16px;text-align:center;background:var(--panel);padding:12px;border-radius:6px}
+@media (orientation:portrait){
+  #split{left:0;right:0;top:50%;bottom:auto;width:auto;height:4px;transform:translateY(-50%)}
+  #s1{left:12px;top:calc(50% + 10px)}
+  .side{max-width:calc(100vw - 150px)}
+}
+/* ---------- chế độ dựng phim 1920×1080 ---------- */
+.film .bar{display:none}
+.film .side{top:24px;padding:12px 18px;border-radius:10px;font-size:21px;max-width:760px}
+.film #s0{left:24px}.film #s1{left:984px}
+.film .side b{font-size:34px}
+.film #clock{top:auto;bottom:150px;right:auto;left:50%;transform:translateX(-50%);text-align:center;padding:8px 18px;border-radius:10px}
+.film #clock b{font-size:28px}.film #clock span{font-size:48px}.film #clock small{font-size:18px}
+.film #cap{display:block;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:1700px;text-align:center;
+  background:rgba(16,22,28,.8);color:#fff;border-radius:10px;padding:10px 24px;font-size:25px;line-height:1.3}
+.film #cap b{font-family:var(--f-label);font-size:34px;letter-spacing:.4px;display:block}
+.film #cap .sw{margin-left:16px}
+.film #sum{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);border-radius:12px;
+  padding:22px 30px;font-size:23px;width:1640px;box-sizing:border-box}
+.film #sum h2{margin:0 0 10px;font-family:var(--f-label);font-size:40px}
+.film #sum table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.film #sum td,.film #sum th{text-align:left;vertical-align:top;padding:7px 16px 7px 0;border-top:1px solid var(--line)}
+.film #sum th{font-size:22px;color:var(--ink2);border-top:0}
+.film #sum td:first-child{width:520px;color:var(--ink2)}
+.film #sum p{margin:12px 0 0}
+</style></head><body>
+
+<div id="stage" aria-label="Hai phương án cửa sổ PN2, PN3 vẽ cạnh nhau"></div>
+<div id="split"></div>
+<div class="side" id="s0"></div>
+<div class="side" id="s1"></div>
+<div id="clock"><b id="c-day"></b><span id="c-time"></span><small id="c-sub"></small></div>
+<div id="cap"></div>
+<div id="sum"></div>
+<div class="bar">
+  <div class="row" id="views" role="group" aria-label="Chọn góc nhìn">
+    <button data-view="matbang">Mặt bằng lầu</button>
+    <button data-view="thang">Từ cầu thang</button>
+    <button data-view="pn2">Trong PN2</button>
+    <button data-view="pn3">Trong PN3</button>
+    <button data-view="cat">Mặt cắt giếng trời</button>
+  </div>
+  <div class="row">
+    <span id="days" role="group" aria-label="Chọn ngày" style="display:contents"></span>
+    <button id="play" aria-pressed="false">▶ Chạy</button>
+    <input type="range" id="gio" min="5.5" max="18.5" step="0.0833333" aria-label="Giờ trong ngày">
+  </div>
+  <div class="row lg"><span><i class="sw y"></i>cửa sổ nhìn vào ô thang<i class="sw t"></i>dải kính cao phía hành lang<i class="sw b"></i>cửa sổ ra khu phơi</span>
+    <a class="lnk" href="video/Phim_Cua_So.mp4">Xem video</a><a class="lnk" href="nang.html">Nắng cả nhà</a></div>
+</div>
+<div id="err" hidden>Không tải được thư viện 3D. Kiểm tra kết nối mạng rồi mở lại trang.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="mo-hinh-3d.js"></script>
+<script src="mat-troi.js"></script>
+<script>
+(() => {
+if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
+const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
+if (RENDER) document.body.classList.add('film');
+const $ = id => document.getElementById(id), V3 = THREE.Vector3, D = Math.PI / 180;
+const lerp = THREE.MathUtils.lerp, ss = THREE.MathUtils.smoothstep;
+
+const DAYS = [
+  { d: '2026-06-21', ten: 'Hạ chí 21/6', ngan: '21/6' },
+  { d: '2026-03-20', ten: 'Xuân phân 20/3', ngan: '20/3' },
+  { d: '2026-11-22', ten: 'Hôm nay 22/11', ngan: '22/11' },
+  { d: '2026-12-21', ten: 'Đông chí 21/12', ngan: '21/12' },
+];
+const F = 224;   // hướng mặt tiền (nang.html)
+// Hai phương án; khác nhau ở cửa sổ PN2 (tường trục 6) và PN3 (tường trục 8,8, vách hành lang), xem nha3D(opt.cuaSo)
+const PA = [
+  { id: '', ten: 'HIỆN TẠI (Final 1)', mo: 'PN2, PN3 đều có cửa sổ kính trong, bệ 0,9 m, nhìn vào ô thang' },
+  { id: 'kethop', ten: 'ĐỀ XUẤT KẾT HỢP', mo: 'PN2 giữ cửa sổ ô thang: rộng 1,8 m, kính mờ, bệ 1,5 m · PN3 xây kín phía ô thang, thêm dải kính mờ cao phía hành lang' },
+];
+let ngay = Q.get('ngay') || DAYS[1].d, gio = +(Q.get('gio') || 12), view = Q.get('view') || 'matbang';
+
+const C = new V3(2.1, 3, 9);
+const ngang = b => { const d = (b - F - 180) * D; return new V3(-Math.sin(d), 0, Math.cos(d)); };
+const sunVec = s => ngang(s.az).multiplyScalar(Math.cos(s.alt * D)).setY(Math.sin(s.alt * D));
+const Pw = (X, Y, z) => new V3(4.2 - Y, z, X);   // toạ độ bản vẽ (X dọc nhà, Y ngang, z cao) → 3D
+function chu(txt, color, w = 2.6) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const x = c.getContext('2d'); x.font = '700 72px "Barlow Condensed", Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 12; x.strokeStyle = 'rgba(255,255,255,.95)'; x.strokeText(txt, 256, 66); x.fillStyle = color; x.fillText(txt, 256, 66);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(w, w / 4, 1); s.renderOrder = 11; return s;
+}
+
+// ---------- một "thế giới" cho mỗi phương án: cảnh, điểm đo, tia nắng, ô đánh dấu cửa sổ ----------
+function world(pa) {
+  const w = nha3D({ cuaSo: pa.id }), { scene, base, RF, WX, H1 } = w;
+  w.pa = pa; w.LG.visible = false;
+  const vis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const occ = [];   // khối đặc chắn nắng; kính, kính mờ, tấm lấy sáng cho nắng đi qua
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const solid = !o.material.transparent; o.castShadow = solid; o.receiveShadow = true;
+    if (o.material.color.getHex() === 0xe8f1f6) o.material.emissive.set(0x9db8c8);   // kính mờ: hơi sáng như có ánh sáng xuyên qua, cho dễ nhận ra
+    if (solid && vis(o) && !base.children.includes(o)) occ.push(o);
+  });
+  scene.updateMatrixWorld(true);
+  w.hemi = scene.children.find(o => o.isHemisphereLight);
+  w.sun.shadow.mapSize.set(4096, 4096); w.sun.shadow.bias = -0.0004; w.sun.shadow.normalBias = 0.02;
+  Object.assign(w.sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 80 }); w.sun.shadow.camera.updateProjectionMatrix();
+  scene.background = new THREE.Color();
+
+  const KH = pa.id === 'kethop', P = (X, Y, z) => new V3(WX(Y), z, X);
+  const ZW = [1.05, 1.6, 2.15].map(z => H1 + z), ZK = [1.65, 1.95, 2.25].map(z => H1 + z), ZH = [1.9, 2.1, 2.3].map(z => H1 + z);
+  const qY = (Ys, Zs, X) => Ys.flatMap(Y => Zs.map(z => P(X, Y, z))), qX = (Xs, Zs, Y) => Xs.flatMap(X => Zs.map(z => P(X, Y, z)));
+  w.DIEM = {   // 9 điểm trên mỗi mặt kính
+    pn2: KH ? qY([1.4, 2.1, 2.8], ZK, 6) : qY([1.35, 1.8, 2.25], ZW, 6),
+    pn3: KH ? qX([10.3, 12.3, 14.35], ZH, 1) : qY([2.85, 3.3, 3.75], ZW, 8.8),
+    pn3s: qY([1.25, 1.5, 1.8], ZW, 14.8),               // cửa sổ PN3 ra khu phơi, giống nhau ở 2 phương án
+  };
+  w.N = { pn2: new V3(0, 0, 1), pn3: KH ? new V3(1, 0, 0) : new V3(0, 0, -1), pn3s: new V3(0, 0, 1) };   // hướng mặt kính nhìn ra
+
+  // nắng/ánh sáng trời chỉ tính khi tia đi ra qua tấm lấy sáng (ô thang hoặc khu phơi) mà không vướng khối đặc
+  const sky = RF.children.filter(o => o.isMesh && o.material.transparent), ray = new THREE.Raycaster();
+  const ra = (p, v) => { ray.set(p, v); ray.near = .005; ray.far = 60; const h = ray.intersectObjects(sky, false)[0]; return h && !ray.intersectObjects(occ, false).length ? h.distance : 0; };
+  w.lit = ra;
+  w.skyView = k => {   // phần ánh sáng trời (có trọng số cos) mà mặt kính nhận được qua tấm lấy sáng, lấy mẫu đều 16 × 16 hướng
+    const n = w.N[k], u = new V3().crossVectors(n, Math.abs(n.y) < .9 ? new V3(0, 1, 0) : new V3(1, 0, 0)).normalize(), v = new V3().crossVectors(n, u);
+    let hit = 0, tot = 0;
+    for (const p of w.DIEM[k]) for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
+      const r1 = (i + .5) / 16, ph = 2 * Math.PI * (j + .5) / 16, r = Math.sqrt(r1); tot++;
+      if (ra(p, n.clone().multiplyScalar(Math.sqrt(1 - r1)).addScaledVector(u, r * Math.cos(ph)).addScaledVector(v, r * Math.sin(ph)))) hit++;
+    }
+    return hit / tot;
+  };
+  w.beams = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffc533, transparent: true, opacity: .7 }));
+  scene.add(w.beams);
+
+  // ô màu đánh dấu cửa sổ trên đỉnh tường (chỉ hiện ở mặt bằng), nhãn ô thang, hành lang
+  w.MK = new THREE.Group(); scene.add(w.MK);
+  const mk = (X1, X2, Y1, Y2, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(Y2 - Y1, .12, X2 - X1), new THREE.MeshBasicMaterial({ color: c }));
+    m.position.set(WX((Y1 + Y2) / 2), H1 + 3.7, (X1 + X2) / 2); w.MK.add(m); };
+  const Yc = 0xf2b01e, Tc = 0x16a394, Bc = 0x3b7dd8;
+  if (KH) { mk(5.8, 6.2, 1.2, 3.0, Yc); mk(10.05, 14.6, .8, 1.2, Tc); } else { mk(5.8, 6.2, 1.2, 2.4, Yc); mk(8.6, 9.0, 2.7, 3.9, Yc); }
+  mk(14.6, 15.0, 1.1, 1.95, Bc);
+  for (const [t, X, Y] of [['Ô THANG', 7.4, 2.7], ['HÀNH LANG', 11.8, .5]]) { const s = chu(t, '#26323b', 2); s.position.copy(P(X, Y, H1 + 3.9)); w.MK.add(s); }
+  return w;
+}
+const W = PA.map(world), H1 = W[0].H1;
+
+// ---------- nắng ----------
+const NIGHT = new THREE.Color(0x1d2735), DAWN = new THREE.Color(0xe9b48a), DAY = new THREE.Color(0xb9d3e8);
+const WARM = new THREE.Color(0xffb46e), WHITE = new THREE.Color(0xfff8ee);
+function apply(w) {
+  const s = matTroi(ngay, gio), v = sunVec(s), k = ss(s.alt, -6, 8), day = ss(s.alt, 4, 30), plan = view === 'matbang', inside = !plan;
+  w.sun.position.copy(C).addScaledVector(v, 40); w.sun.target.position.copy(C); w.sun.target.updateMatrixWorld();
+  w.sun.intensity = (inside ? 1.25 : 1) * ss(s.alt, -1, 6); w.sun.color.copy(WARM).lerp(WHITE, day);
+  w.hemi.intensity = (.12 + .38 * k) * (inside ? .6 : 1);
+  w.scene.background.copy(NIGHT).lerp(DAWN, k).lerp(DAY, day);
+  w.RF.visible = w.CEIL.visible = !plan; w.LU.visible = w.MK.visible = plan;
+  const segs = [], o = {};
+  for (const key of ['pn2', 'pn3']) o[key] = s.alt > 0 ? w.DIEM[key].filter(p => {
+    const t = w.lit(p, v); if (t) segs.push(p, p.clone().addScaledVector(v, t)); return t; }).length / w.DIEM[key].length : 0;
+  w.beams.geometry.setFromPoints(segs); w.beams.visible = !plan;
+  return { s, ...o };
+}
+const CACHE = new Map();
+function bang(w, nd) {   // khoảng giờ có nắng trong ngày (bước 10 phút) của cửa sổ PN2, PN3
+  const key = w.pa.id + nd; if (CACHE.has(key)) return CACHE.get(key);
+  const res = {};
+  for (const k of ['pn2', 'pn3']) {
+    const iv = []; let a = null, prev = 0;
+    for (let i = 0; i <= 84; i++) {
+      const g = 5 + i / 6, s = matTroi(nd, g), on = s.alt > 0 && w.DIEM[k].some(p => w.lit(p, sunVec(s)));
+      if (on && a === null) a = g;
+      if (a !== null && (!on || i === 84)) { iv.push([a, on ? g : prev]); a = null; }
+      prev = g;
+    }
+    res[k] = iv;
+  }
+  CACHE.set(key, res); return res;
+}
+const fmt = g => { const m = Math.round(g * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+const ivText = iv => iv.length ? iv.map(([a, b]) => a === b ? `~${fmt(a)}` : `${fmt(a)}–${fmt(b)}`).join(', ') : 'không có nắng';
+const gioNang = iv => iv.reduce((t, [a, b]) => t + b - a + 1 / 6, 0);
+const h1 = x => x < .05 ? '0' : x.toFixed(1).replace('.', ',');
+const HUONG8 = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
+const huong8 = b => HUONG8[Math.round((((b % 360) + 360) % 360) / 45) % 8];
+const tenNgay = nd => (DAYS.find(d => d.d === nd) || {}).ten || nd.split('-').reverse().join('/');
+const stat = (x, label) => `<span class="${x ? 'on' : 'off'}"><span class="dot"></span>${label}: ${x ? `nắng ${Math.round(x * 100)}%` : 'râm'}</span>`;
+const pn3Label = w => w.pa.id ? 'PN3 (dải kính hành lang)' : 'PN3 (cửa sổ ô thang)';
+function hien(st) {
+  const s = st[0].s;
+  $('c-day').textContent = tenNgay(ngay); $('c-time').textContent = fmt(gio);
+  $('c-sub').textContent = s.alt > 0 ? `Mặt trời ${Math.round(s.az)}° (${huong8(s.az)}), cao ${Math.round(s.alt)}°` : 'Mặt trời dưới chân trời';
+  W.forEach((w, i) => { const b = bang(w, ngay);
+    $('s' + i).innerHTML = `<b>${w.pa.ten}</b><span class="mo">${w.pa.mo}</span>
+      <div class="st">${stat(st[i].pn2, 'PN2')} · cả ngày ${ivText(b.pn2)}</div>
+      <div class="st">${stat(st[i].pn3, pn3Label(w))} · cả ngày ${ivText(b.pn3)}</div>`; });
+}
+
+// ---------- máy quay, hai khung hình ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: RENDER });
+renderer.setPixelRatio(RENDER ? 1 : Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(45, 1, .05, 300);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+const cut = new THREE.Plane(new V3(1, 0, 0), -0.06);   // mặt cắt sát trong tường hông phía thang, bóng đổ vẫn tính đủ tường
+let L;
+function layout() {
+  const w = RENDER ? 1920 : stage.clientWidth, h = RENDER ? 1080 : stage.clientHeight, port = h > w;
+  renderer.setSize(w, h, false); camera.aspect = port ? w / (h / 2) : w / 2 / h; camera.updateProjectionMatrix();
+  L = { w, h, port };
+}
+addEventListener('resize', layout); layout();
+function draw() {
+  const { w, h, port } = L;
+  renderer.clippingPlanes = view === 'cat' ? [cut] : [];
+  renderer.setScissorTest(true);
+  W.forEach((x, i) => { const r = port ? [0, i ? 0 : h / 2, w, h / 2] : [i * w / 2, 0, w / 2, h];
+    renderer.setViewport(...r); renderer.setScissor(...r); renderer.render(x.scene, camera); });
+}
+const top = (X, hgt) => [new V3(2.1, H1 + hgt, X + .02), new V3(2.1, H1, X)];   // nhìn thẳng xuống, mặt tiền ở trên
+const CAM = {
+  matbang: () => top(8.2, 33),
+  thang: () => [Pw(8.5, .55, H1 + 1.55), Pw(6, 1.8, H1 + 1.4)],
+  pn2: () => [Pw(2.35, 3.95, H1 + 1.6), Pw(6, 2.0, H1 + 1.5)],
+  pn3: () => [Pw(14.5, 3.95, H1 + 1.6), Pw(9, 1.0, H1 + 1.45)],
+  cat: () => [new V3(-11, 11, 8.4), new V3(2.4, 4.2, 8.6)],
+};
+const FOV = v => ({ thang: 55, pn2: 62, pn3: 62 })[v] || 45;
+function frame() { const st = W.map(apply); hien(st); draw(); }
+
+// ---------- trang tương tác ----------
+if (!RENDER) {
+  let dirty = true, playing = false, last = 0;
+  const setView = v => {
+    view = v; camera.fov = FOV(v); camera.updateProjectionMatrix();
+    const [p, t] = CAM[v](), inside = FOV(v) > 45;
+    camera.position.copy(p);
+    controls.target.copy(inside ? p.clone().add(t.clone().sub(p).normalize().multiplyScalar(.3)) : t);   // trong phòng: xoay tại chỗ
+    controls.minDistance = inside ? .1 : 3; controls.maxDistance = inside ? 1 : 80; controls.update();
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    dirty = true;
+  };
+  $('days').innerHTML = DAYS.map(d => `<button data-day="${d.d}">${d.ngan}</button>`).join('');
+  $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ngay = b.dataset.day; dirty = true; } });
+  $('gio').value = gio; $('gio').addEventListener('input', e => { gio = +e.target.value; dirty = true; });
+  $('play').addEventListener('click', e => { playing = !playing; e.currentTarget.setAttribute('aria-pressed', String(playing)); e.currentTarget.textContent = playing ? '❚❚ Dừng' : '▶ Chạy'; });
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  controls.addEventListener('change', () => { dirty = true; });
+  setView(CAM[view] ? view : 'matbang');
+  renderer.setAnimationLoop(t => {
+    if (playing) { gio += Math.min(.1, (t - last) / 1000) * 1.2; if (gio > 18.5) gio = 5.5; $('gio').value = gio; dirty = true; }
+    last = t; controls.update();
+    if (dirty) { dirty = false; document.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === ngay))); frame(); }
+  });
+  return;
+}
+
+// ---------- phim so sánh ~1,5 phút ----------
+const ease = u => u * u * (3 - 2 * u);
+const path = (a, b) => u => { const k = ease(u); return [a[0].clone().lerp(b[0], k), a[1].clone().lerp(b[1], k)]; };
+const LEGEND = '<i class="sw y"></i>cửa sổ nhìn vào ô thang<i class="sw t"></i>dải kính cao phía hành lang<i class="sw b"></i>cửa sổ ra khu phơi';
+const catCam = u => [new V3(-11, lerp(11.5, 10, u), lerp(7.4, 9.6, u)), new V3(2.4, 4.2, lerp(8.3, 8.8, u))];
+const nangDay = (w, k, d) => ivText(bang(w, d.d)[k]);
+const SHOTS = [
+  { dur: 10, view: 'matbang', day: 1, h: [12, 12.4], cam: path(top(8.2, 37), top(8.2, 33)),
+    cap: () => `<b>Lầu nhìn từ trên xuống (đã bỏ mái, bỏ trần)</b>Trái: phương án hiện tại · Phải: đề xuất kết hợp. Mặt tiền ở phía trên. ${LEGEND}` },
+  { dur: 11, view: 'matbang', day: 1, h: [12.4, 12.8], cam: path(top(8.2, 33), top(4.6, 11.5)),
+    cap: () => `<b>PN2: vẫn giữ cửa sổ nhìn vào ô thang</b>Hai bên PN2 là phòng thờ và tường hông giáp nhà bên, phía trước là hành lang, nên cửa sổ ô thang là nguồn sáng tự nhiên duy nhất. Đề xuất nới rộng 1,2 → 1,8 m, nâng bệ 0,9 → 1,5 m, dùng kính mờ.` },
+  { dur: 11, view: 'matbang', day: 1, h: [12.8, 13.2], cam: path(top(4.6, 11.5), top(11.9, 12.5)),
+    cap: () => `<b>PN3: chuyển cửa sổ sang phía hành lang</b>Xây kín tường trục 8,8 (bỏ cửa sổ ô thang), thêm dải kính mờ cao 1,8–2,4 m dài 4,55 m trên vách hành lang, giống ô kính PN1 ở tầng trệt. PN3 vẫn còn cửa sổ ra khu phơi.` },
+  { dur: 11, view: 'thang', day: 0, h: [15, 15.5], cam: path([Pw(8.7, .5, H1 + 1.55), Pw(6, 1.9, H1 + 1.35)], [Pw(7.7, .55, H1 + 1.55), Pw(6, 1.8, H1 + 1.45)]),
+    cap: () => `<b>Đứng ở đầu cầu thang trên lầu, nhìn sang PN2</b>Hiện tại: kính trong, bệ 0,9 m, người lên xuống thang nhìn thẳng vào phòng ngủ. Đề xuất: kính mờ bệ 1,5 m, vẫn cho sáng vào nhưng không nhìn xuyên vào được.` },
+  { dur: 11, view: 'pn2', day: 0, h: [8.3, 11.3], cam: path([Pw(2.3, 3.95, H1 + 1.6), Pw(6, 1.8, H1 + 1.45)], [Pw(2.6, 3.85, H1 + 1.6), Pw(6, 2.3, H1 + 1.6)]),
+    cap: () => `<b>Trong PN2, sáng hạ chí 21/6</b>Nắng qua giếng trời rọi vào cửa sổ: hiện tại ${nangDay(W[0], 'pn2', DAYS[0])}; đề xuất ${nangDay(W[1], 'pn2', DAYS[0])}. Cửa sổ đề xuất cao hơn nên nắng rơi xa vào trong phòng hơn.` },
+  { dur: 11, view: 'pn3', day: 1, h: [11.6, 14.6], cam: path([Pw(14.5, 3.95, H1 + 1.6), Pw(9, 1.0, H1 + 1.45)], [Pw(14.3, 3.9, H1 + 1.6), Pw(9, 1.6, H1 + 1.45)]),
+    cap: () => `<b>Trong PN3, buổi trưa xuân phân 20/3</b>Hiện tại nắng trưa rọi qua cửa sổ ô thang vào phòng ${nangDay(W[0], 'pn3', DAYS[1])}, phòng nóng. Đề xuất: tường đặc, không có nắng trực tiếp; sáng nhờ dải kính hành lang (bên phải) và cửa sổ khu phơi (sau lưng).` },
+  { dur: 16, view: 'cat', day: 1, h: [6.5, 17.5], cam: catCam,
+    cap: () => `<b>Mặt cắt dọc qua giếng trời · xuân phân 20/3</b>Tia vàng là nắng đi qua tấm lấy sáng tới cửa sổ. Bên đề xuất, PN3 không còn nhận nắng từ ô thang.` },
+  { dur: 15, view: 'matbang', day: 1, h: [12, 12], cam: () => top(8.2, 33), sum: true, cap: () => '' },
+];
+let T = 0; SHOTS.forEach(s => { s.t0 = T; T += s.dur; });
+window.DUR = T;
+
+function sumHTML() {
+  const row = (ten, f) => `<tr><td>${ten}</td>${W.map(w => `<td>${f(w)}</td>`).join('')}</tr>`;
+  const gio4 = (w, k) => DAYS.map(d => `${d.ngan}: ${h1(gioNang(bang(w, d.d)[k]))} h`).join(' · ');
+  const pc = x => `${(x * 100).toFixed(1).replace('.', ',')}%`;
+  return `<h2>So sánh 2 phương án cửa sổ lầu</h2><table>
+    <tr><th></th>${W.map(w => `<th>${w.pa.ten}</th>`).join('')}</tr>
+    ${row('Nắng trực tiếp vào cửa sổ PN2 (giờ/ngày)', w => gio4(w, 'pn2'))}
+    ${row('Ánh sáng trời PN2 nhận qua giếng trời', w => pc(w.skyView('pn2')))}
+    ${row('Nắng trực tiếp vào PN3 qua phía ô thang (giờ/ngày)', w => gio4(w, 'pn3'))}
+    ${row('Ánh sáng trời PN3 nhận qua cửa sổ ô thang / dải kính hành lang', w => pc(w.skyView('pn3')))}
+    ${row('Ánh sáng trời PN3 nhận qua cửa sổ khu phơi', w => pc(w.skyView('pn3s')))}
+    ${row('Người trên cầu thang nhìn vào phòng ngủ', w => w.pa.id ? 'không: PN2 kính mờ bệ 1,5 m, PN3 tường đặc' : 'nhìn thẳng vào cả PN2 và PN3')}
+    ${row('Hơi nóng, mùi bếp, khói từ ô thang lọt vào phòng', w => w.pa.id ? 'PN3 chặn hẳn; PN2 qua cửa sổ cao' : 'cả 2 phòng, qua cửa sổ bệ thấp')}
+  </table><p>Ánh sáng trời: phần bầu trời (có trọng số góc chiếu) mặt kính nhìn thấy qua tấm lấy sáng, chưa tính ánh sáng hắt lại. Kính mờ coi như cho nắng đi qua hết.</p>`;
+}
+
+window.seek = t => {
+  const s = SHOTS.find(x => t < x.t0 + x.dur) || SHOTS[SHOTS.length - 1];
+  const u = Math.min(1, Math.max(0, (t - s.t0) / s.dur));
+  view = s.view; ngay = DAYS[s.day].d; gio = lerp(s.h[0], s.h[1], u);
+  camera.fov = FOV(view); camera.updateProjectionMatrix();
+  const [p, tg] = s.cam(u); camera.position.copy(p); camera.lookAt(tg);
+  frame();
+  const fade = Math.min(1, (t - s.t0) / .4, (s.t0 + s.dur - t) / .4), cap = $('cap');
+  cap.innerHTML = s.cap(); cap.style.opacity = cap.innerHTML ? fade : 0;
+  $('sum').style.opacity = s.sum ? Math.min(1, (t - s.t0) / .6) : 0;
+  for (const id of ['s0', 's1', 'clock']) $(id).style.opacity = s.sum ? 0 : 1;
+};
+document.fonts.ready.then(() => {
+  $('sum').innerHTML = sumHTML();
+  window.seek(0); window.ready = true;
+});
+})();
+</script>
+</body></html>
