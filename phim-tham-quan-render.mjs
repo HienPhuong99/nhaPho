@@ -1,6 +1,7 @@
 // Dựng video tham quan 3D tương tác từ phim-tham-quan.html (MP4 H.264 + nhạc nền guitar mộc & âm click tương tác).
 //   node phim-tham-quan-render.mjs video/Phim_Tham_Quan_3D.mp4
 //   PAGE=nang.html node phim-tham-quan-render.mjs video/Phim_Nang.mp4   (trang khác có cùng giao diện ?render, ready, DUR, seek)
+//   QUERY=mau node phim-tham-quan-render.mjs video/Phim_Mau_Son.mp4   (phim màu sơn + gạch, phim-mau-son.js)
 //   node phim-tham-quan-render.mjs out/stills --stills 0.5 5.0 6.5 9.0 13.5 15.0 19.0 23.3 24.8 27.2 29.2 32.5
 import { createRequire } from 'node:module';
 import { spawn, spawnSync } from 'node:child_process';
@@ -144,7 +145,7 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 page.on('pageerror', e => console.error('page error:', e.message));
-await page.goto(pathToFileURL(path.resolve(process.env.PAGE || 'phim-tham-quan.html')).href + '?render');
+await page.goto(pathToFileURL(path.resolve(process.env.PAGE || 'phim-tham-quan.html')).href + '?render' + (process.env.QUERY ? '&' + process.env.QUERY : ''));
 await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
 
 const dur = await page.evaluate(() => window.DUR);

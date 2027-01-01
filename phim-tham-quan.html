@@ -360,6 +360,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script src="mo-hinh-3d.js"></script>
+<script>if (new URLSearchParams(location.search).has('mau')) document.write('<script src="gach-mau.js"><\/script><script src="phim-mau-son.js"><\/script>');</script>
 <script>
 (() => {
 if (!window.THREE) { document.getElementById('err').hidden = false; return; }
@@ -1645,6 +1646,9 @@ function updateGamePhysics(dt) {
 
   composer.render();
 }
+
+// ?mau: phim xem màu sơn + gạch (phim-mau-son.js) dùng lại cảnh và đồ đạc ở trên
+if (window.phimMauSon) { window.phimMauSon({ scene, camera, composer, renderer, sun, lights, fm, fb, cyl, ball, FUR, SAN, rugMesh, IS_RENDER }); return; }
 
 // ---------- Chế độ Render Video (?render) hoặc Chạy trực tiếp trên trình duyệt ----------
 if (IS_RENDER) {
