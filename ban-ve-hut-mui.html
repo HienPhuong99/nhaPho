@@ -1,0 +1,199 @@
+<!doctype html><html lang=vi><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Bản Vẽ Máy Hút Mùi Bếp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="mat-bang.css">
+<style>
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0}
+nav{max-width:1040px;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:8px 20px;font:600 16px system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:16px}
+h1,h2,h3{font-family:var(--f-label);text-wrap:balance;margin:0;letter-spacing:.3px}
+h1{font-size:30px;line-height:1.1;font-weight:700}
+h3{font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+header{display:grid;gap:6px}
+.tag{font-family:var(--f-label);font-weight:700;letter-spacing:1px;background:var(--bad);color:var(--paper);padding:1px 8px;border-radius:3px;justify-self:start}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--ink2);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+.warn{border:2px solid var(--bad);color:var(--bad);font-weight:700;font-size:17px;padding:6px 12px;border-radius:4px;text-align:center}
+.sheet,.low{display:grid;gap:16px}
+@media (min-width:820px){.sheet{grid-template-columns:minmax(0,640px) minmax(0,1fr)}.low{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.box{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.box svg{display:block;width:100%;height:auto}
+.box ul{margin:0;padding-left:17px;display:grid;gap:4px}
+.jobs{gap:10px}
+.jobs h3,.low h3{border-bottom:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:4px 6px;border:1px solid var(--ink2);text-align:left}
+th{font-family:var(--f-label);font-weight:700}
+td:nth-child(2){white-space:nowrap}
+td.o{width:27%}
+/* nét trong bản vẽ (1 đơn vị = 1 cm) */
+.cab{fill:var(--balc);stroke:var(--ink2);stroke-width:1.2}
+.cabd{fill:none;stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:6 4}
+.tile{fill:var(--wet);opacity:.55}
+.hood{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.hoodp{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:7 4}
+.cook{fill:var(--ink)}
+.ax{stroke:var(--bad);stroke-width:1;stroke-dasharray:12 4 2 4}
+.fl{stroke:var(--ink);stroke-width:4}
+.ce{stroke:var(--ink);stroke-width:2.4}
+.ced{stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:6 4}
+.t{font-size:12.5px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.t.s{font-size:11px;fill:var(--ink2)} .t.b{font-size:15px;font-weight:700} .t.r{fill:var(--bad)} .t.l{text-anchor:start} .t.e{text-anchor:end}
+.t.d{fill:var(--dim);font-size:13px;font-weight:700}
+.sk{fill:var(--bad);stroke:var(--bad)} .sk0{fill:var(--paper);stroke:var(--bad);stroke-width:1.6;stroke-dasharray:3 2}
+.lead{stroke:var(--bad);stroke-width:1;fill:none}
+@page{size:A4;margin:9mm}
+@media print{
+  nav{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:var(--paper);font-size:12px;line-height:1.3}
+  main{max-width:none;padding:0;gap:2.5mm}
+  h1{font-size:23px} h3{font-size:14.5px} header{gap:1mm} .meta{font-size:12px;gap:0 12px}
+  .tag{font-size:12px}
+  .warn{font-size:15px;padding:1mm 3mm}
+  .sheet{grid-template-columns:124mm minmax(0,1fr);gap:4mm} .low{grid-template-columns:112mm minmax(0,1fr);gap:4mm}
+  .box{border:none;padding:0;gap:1mm} .jobs{gap:2.2mm;font-size:13px} .box ul{gap:.9mm;padding-left:3.6mm}
+  table{font-size:12px} th,td{padding:1.15mm 1.5mm}
+}
+</style></head><body>
+<nav><a href='index.html'>Mặt bằng Final 1</a><a href='cot-dien.html'>Cột, máy lạnh, ổ điện</a><a href='vechoichoi/Ban_Ve_Hut_Mui_Bep_01-01-2027.pdf' download>Tải PDF A4 gửi thợ</a></nav>
+<main>
+  <header>
+    <span class="tag">KT-03-HM · GỬI THỢ · 01/01/2027</span>
+    <h1>Lắp máy hút mùi Whirlpool AKR4985 (90 cm) ở bếp tầng trệt</h1>
+    <div class="meta">
+      <span><b>Máy</b> ngang 900 × sâu 480 × cao 510–970 mm, 19 kg</span>
+      <span><b>Điện</b> 220 V, 224 W, dây 1,5 m, có tiếp địa</span>
+      <span><b>Kiểu</b> treo tường, lọc than</span>
+    </div>
+  </header>
+  <div class="warn">Đo lại tại công trình và đối chiếu máy thật trước khi khoan, đóng tủ.</div>
+
+  <section class="sheet">
+    <div class="box">
+      <h3>A. Mặt bằng khu bếp (nhìn từ trên xuống)</h3><div id="mb"></div>
+      <h3>B. Mặt đứng (đứng trong bếp nhìn vào tường; PN1 = phòng ngủ 1)</h3><div id="md"></div>
+    </div>
+    <div class="box jobs">
+      <h3>1. Thợ điện</h3>
+      <ul>
+        <li><b>Chưa đi dây:</b> đặt ổ ngay <b>tâm bếp từ, cao 2,10 m</b> (chấm đỏ), khuất sau ống che.</li>
+        <li><b>Đã đi dây ở chỗ cũ</b> (vòng nét đứt, lệch tâm 525 mm về phía PN1): giữ nguyên, giấu trong tủ trên phía PN1, luồn dây máy qua hông tủ.</li>
+        <li>Ổ 3 chấu <b>có tiếp địa</b>, mạch C3 (dây 2,5 mm², RCBO 20 A).</li>
+        <li><b>Không dùng dây nối dài.</b></li>
+      </ul>
+      <h3>2. Thợ tủ bếp</h3>
+      <ul>
+        <li>Chừa giữa 2 tủ trên <b>đúng 920 mm</b> lọt lòng: máy 900, hở mỗi bên 10.</li>
+        <li>Tim khoảng hở trùng tâm bếp từ.</li>
+        <li>Phía thang chỉ còn 215 mm tới mép bệ bếp: hỏi chủ nhà làm tủ hẹp hay để trống.</li>
+        <li><b>Không đóng kín phía trên máy</b>, gió lọc than thoát ra ở đó.</li>
+        <li>Nếu giữ ổ cũ: tủ phía PN1 phải che được ổ ở cao 2,10 m, khoét lỗ luồn dây. Tim ổ chỉ cách mép tủ 65 mm, coi chừng vướng ván hông.</li>
+      </ul>
+      <h3>3. Thợ lắp máy</h3>
+      <ul>
+        <li>Đáy máy cao <b>1,55 m</b>, cách mặt bếp <b>650 mm</b>. Không được dưới 550 mm.</li>
+        <li>Tường 100 gạch ống: dùng <b>tắc kê cho gạch rỗng</b>, chịu được máy 19 kg, hoặc gia cố tường trước.</li>
+        <li>Dò dây điện trong tường trước khi khoan.</li>
+        <li>Gắn <b>lọc than AKRF402</b> (mua riêng), để chế độ lọc tuần hoàn.</li>
+        <li>Ống che phải phủ qua ổ điện cao 2,10 m. Ướm máy thật xem ổ có vướng thân máy không.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="low">
+    <div class="box">
+      <h3>Thợ ghi số đo thật (mm)</h3>
+      <table>
+        <thead><tr><th>Chỗ đo</th><th>Bản vẽ</th><th>Đo thật</th></tr></thead>
+        <tbody>
+          <tr><td>Tâm bếp từ → mép bệ bếp phía thang</td><td>675</td><td class="o"></td></tr>
+          <tr><td>Tâm bếp từ → mặt vách PN1</td><td>2.775</td><td class="o"></td></tr>
+          <tr><td>Nền → mặt đá</td><td>900</td><td class="o"></td></tr>
+          <tr><td>Nền → trần sát tường / giữa phòng</td><td>≈ 3.270 / 3.420</td><td class="o"></td></tr>
+          <tr><td>Ổ hiện có: cách tâm bếp / cao</td><td>525 / 2.100</td><td class="o"></td></tr>
+          <tr><td>Máy thật: ống che rộng / sâu lọt lòng</td><td>chưa có số</td><td class="o"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h3>Ghi chú</h3>
+      <ul>
+        <li>Gạch ốp cao 1,2 m, trần 3,27 và 3,42 m lấy theo ảnh công trình, <b>chưa đo</b>.</li>
+        <li>Hình máy và tủ trên chỉ minh hoạ; cao độ tủ do thợ tủ chốt.</li>
+        <li><b>Không làm ống thải.</b> Sau này muốn thải ra ngoài: phải mở trần, ống D150 dài 11–12 m, thêm quạt hút. Dầm ngang 200 × 300 chỉ chừa khoảng 13 cm trên trần 3,3 m nên ống 15 cm không lọt.</li>
+        <li><b>Cấm đục dầm</b> khi kỹ sư kết cấu chưa duyệt.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+// Hệ toạ độ mat-bang.js (m): x dọc nhà, y ngang nhà. Cả 2 hình nhìn vào tường y = 4,2 nên x tăng về bên TRÁI (PN1 trái, thang phải).
+const XB = (9.45 + 9.9) / 2, MAY = { w: .9, d: .48, h0: .51, h1: .97 }, HO = .92;      // tâm bếp từ = tâm 2 vùng nấu trong mat-bang.js
+const DA = .9, CACH = .65, DAY = DA + CACH, DINH = DAY + MAY.h1, GACH = 1.2, TR1 = 3.27, TR2 = 3.42, O = 2.1, OCU = 10.2;
+const BEP0 = 9.0, MAT = 4.15, BEPY = 3.55, L = 11.45, R = 8.7;       // mép bệ phía thang, mặt tường, mép trước bệ; khung hình từ x = R tới L
+const X = x => +((L - x) * 100).toFixed(1), v = m => String(Math.round(m * 1000)).replace(/\B(?=(\d{3})+$)/, '.'), c2 = z => (z ? '+' : '±') + z.toFixed(2).replace('.', ',');
+let s;
+const ln = (a, b, c, d, k) => s += `<line class="${k}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const rc = (a, b, c, d, k) => s += `<rect class="${k}" x="${Math.min(a, c)}" y="${Math.min(b, d)}" width="${Math.abs(c - a)}" height="${Math.abs(d - b)}"/>`;
+const tx = (x, y, t, k = '', rot) => s += `<text class="t ${k}" x="${x}" y="${y}"${rot ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${t}</text>`;
+const tk = (x, y) => ln(x - 4, y + 4, x + 4, y - 4, 'dim');
+// chuỗi kích thước ngang / đứng; nhãn mặc định tự tính từ toạ độ
+function dh(xs, y, from, lab = []) { ln(X(xs[0]), y, X(xs.at(-1)), y, 'dim');
+  xs.forEach(x => { ln(X(x), from, X(x), y + Math.sign(y - from) * 5, 'ext'); tk(X(x), y); });
+  for (let i = 1; i < xs.length; i++) tx((X(xs[i - 1]) + X(xs[i])) / 2, y - 9, lab[i - 1] ?? v(Math.abs(xs[i] - xs[i - 1])), 'd'); }
+function dv(zs, x, from, Z, lab = []) { ln(x, Z(zs[0]), x, Z(zs.at(-1)), 'dim');
+  zs.forEach(z => { ln(from, Z(z), x + Math.sign(x - from) * 5, Z(z), 'ext'); tk(x, Z(z)); });
+  for (let i = 1; i < zs.length; i++) tx(x - 9, (Z(zs[i - 1]) + Z(zs[i])) / 2, lab[i - 1] ?? v(Math.abs(zs[i] - zs[i - 1])), 'd', 1); }
+const m0 = XB - MAY.w / 2, m1 = XB + MAY.w / 2, h0 = XB - HO / 2, h1 = XB + HO / 2;
+const svg = (x, y, w, h, t) => `<svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${t}">${s}</svg>`;
+const VX = -62, VW = 275 + 62 + 66;
+
+// A. mặt bằng: tường ở trên, người đứng phía dưới
+{ s = ''; const Y = y => +((4.25 - y) * 100).toFixed(1);
+  rc(X(L), Y(4.25), X(R), Y(MAT), 'wall');
+  rc(X(8.9), Y(4.25), X(8.7), Y(4.05), 'wall');                                   // cột 200 × 200 trục 8,8
+  rc(X(L), Y(MAT), X(BEP0), Y(BEPY), 'counter');
+  rc(X(10.6), Y(3.65), X(11.2), Y(4.05), 'furn'); tx(X(10.9), Y(3.85), 'chậu', 's');
+  for (const x of [9.45, 9.9]) s += `<circle class="furn" cx="${X(x)}" cy="${Y(3.85)}" r="13"/>`;
+  rc(X(m0), Y(MAT), X(m1), Y(MAT - MAY.d), 'hoodp');
+  ln(X(XB), Y(4.25), X(XB), Y(BEPY) + 32, 'ax');
+  s += `<circle class="sk" cx="${X(XB)}" cy="${Y(MAT) + 3}" r="5"/><circle class="sk0" cx="${X(OCU)}" cy="${Y(MAT) + 7}" r="5"/>`;
+  tx(X(XB), Y(BEPY) + 41, 'tâm bếp từ = tâm máy', 'r');
+  tx(X(10.85), Y(BEPY) + 14, 'bệ bếp sâu 600', 's');
+  dh([m1, m0], -14, 0, ['máy ' + v(MAY.w)]); dh([h1, h0], -36, 0, ['hở giữa 2 tủ trên ' + v(HO)]); dh([OCU, XB, BEP0], Y(BEPY) + 24, Y(BEPY));
+  dv([MAT, MAT - MAY.d], X(R) + 18, X(m0), Y); dv([MAT, BEPY], X(R) + 42, X(BEP0), Y);
+  tx(-8, Y(3.85), '← PN1', 'b e'); tx(X(R) + 62, Y(BEPY) + 30, 'THANG →', 'b e');
+  tx(-8, Y(4.2), 'tường 100', 's e');
+  document.getElementById('mb').innerHTML = svg(VX, -58, VW, 58 + 120, 'Mặt bằng trích khu bếp, tường y = 4,2 ở trên, PN1 bên trái, thang bên phải'); }
+
+// B. mặt đứng
+{ s = ''; const Z = z => +((TR2 - z) * 100).toFixed(1);
+  rc(X(L), Z(0), X(BEP0 - .2), Z(GACH), 'tile');
+  ln(X(L), Z(GACH), X(R), Z(GACH), 'ced');
+  rc(X(L), Z(0), X(BEP0), Z(DA - .05), 'cab'); rc(X(L), Z(DA - .05), X(BEP0), Z(DA), 'wall');
+  rc(X(h1), Z(1.5), X(L), Z(2.35), 'cabd'); rc(X(h0), Z(1.5), X(BEP0), Z(2.35), 'cabd');
+  rc(X(XB - .3), Z(DA), X(XB + .3), Z(DA + .012), 'cook');
+  rc(X(XB - .15), Z(DAY + .1), X(XB + .15), Z(DINH), 'hood'); rc(X(m0), Z(DAY), X(m1), Z(DAY + .1), 'hood');
+  ln(X(XB), Z(DINH) - 8, X(XB), Z(.35), 'ax');
+  s += `<circle class="sk" cx="${X(XB)}" cy="${Z(O)}" r="5"/><circle class="sk0" cx="${X(OCU)}" cy="${Z(O)}" r="6"/>`;
+  ln(X(L), Z(0), X(R), Z(0), 'fl'); ln(X(L), Z(TR1), X(R), Z(TR1), 'ce'); ln(X(L), Z(TR2), X(R), Z(TR2), 'ced');
+  // chữ
+  tx(X(10.8), Z(1.75), 'tủ trên phía PN1', 's'); tx(X((h0 + BEP0) / 2), Z(1.93), 'tủ trên phía thang', 's', 1);
+  tx(X(OCU) - 10, Z(O), 'ổ cũ (nếu đã đi dây)', 'r e'); tx(X(XB) + 30, Z(O), 'ổ mới', 'r');
+  tx(X(XB), Z(.72), 'bếp từ', 's'); tx(X(10.9), Z(.72), 'chậu rửa', 's');
+  tx(X(10.8), Z(1.12), 'gạch ốp có sẵn, cao ≈ 1,20', 's');
+  tx(X(XB), Z(2.9), 'để trống cho gió thoát', 'r');
+  tx(X(10.7), Z(3.14), 'trần sát tường ≈ 3,27', 's'); tx(X(10.7), Z(TR2) - 9, 'trần giữa phòng ≈ 3,42', 's');
+  tx(X(L), Z(0) + 20, '← PN1', 'b l'); tx(X(R) + 62, Z(0) + 20, 'THANG →', 'b e');
+  // kích thước
+  dv([0, DA, DAY, DINH, TR1], -22, 0, Z, [, , `${v(MAY.h0)}–${v(MAY.h1)}`, '≈ ' + v(TR1 - DINH)]);
+  for (const z of [0, DA, DAY, O, DINH]) { ln(X(R) + 2, Z(z), X(R) + 16, Z(z), 'dim'); tx(X(R) + 20, Z(z), c2(z), 'd l'); }
+  for (const z of [[TR1, 5], [TR2, -4]]) { ln(X(R) + 2, Z(z[0]), X(R) + 16, Z(z[0]), 'dim'); tx(X(R) + 20, Z(z[0]) + z[1], '≈ ' + c2(z[0]), 'd l'); }
+  dh([h1, h0], Z(2.62), Z(2.35), ['hở giữa 2 tủ trên ' + v(HO)]); dh([m1, m0], Z(1.33), Z(DAY), ['máy hút mùi ' + v(MAY.w)]);
+  dh([OCU, XB, BEP0], Z(0) + 24, Z(0));
+  document.getElementById('md').innerHTML = svg(VX, -18, VW, Z(0) + 18 + 36, 'Mặt đứng tường bếp y = 4,2 nhìn từ trong bếp, PN1 bên trái, thang bên phải'); }
+</script>
+</body></html>

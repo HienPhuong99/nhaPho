@@ -147,6 +147,7 @@ const GROUND = {
     rect(9.0, 3.55, 12.45, 4.15, 'counter'); rect(11.85, 2.0, 12.45, 3.55, 'counter');
     for (const x of [9.45, 9.9]) add(`<circle class="furn" cx="${k(my(3.85))}" cy="${k(x)}" r="13"/>`);
     rect(10.6, 3.65, 11.2, 4.05, 'furn');
+    rect(9.225, 3.67, 10.125, 4.15, 'hid'); text(9.675, 3.2, ['hút mùi 90'], { cls: 'sm' });   // máy hút mùi 900 × 480 treo tường, tâm trùng bếp từ (ban-ve-hut-mui.html)
     bed(14.5, 1.95, 16.3, 4.15);   // giường cũ 1,8 × 2,2 m (khảo sát lần 2)
     line(12.65, 1.13, 16.45, 1.13, 'hiwin');   // ô kính mờ cao ≥ 1,8 m: vách hành lang và trên cửa PN1
     text(14.3, 1.36, ['ô kính mờ cao ≥ 1,8 m'], { cls: 'sm' });
